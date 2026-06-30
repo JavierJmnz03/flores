@@ -1,0 +1,619 @@
+:root {
+  --ink: #303136;
+  --soft-ink: #62636c;
+  --paper: rgba(255, 252, 247, 0.82);
+  --paper-solid: #fffaf3;
+  --line: rgba(78, 69, 62, 0.14);
+  --glow: rgba(255, 245, 222, 0.72);
+  --grass-deep: #557860;
+  --grass-mid: #7e9b72;
+  --grass-light: #b7c89a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f8e7d9;
+}
+
+button {
+  font: inherit;
+}
+
+.garden-scene {
+  position: relative;
+  width: 100vw;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 245, 0.56), transparent 18rem),
+    linear-gradient(180deg, #dbeaf1 0%, #f7dfcf 45%, #f8d9c4 64%, #b9c79b 100%);
+}
+
+.sky {
+  position: absolute;
+  inset: 0 0 32%;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.sky::after {
+  position: absolute;
+  inset: auto -5% -2rem;
+  height: 10rem;
+  content: "";
+  background: linear-gradient(180deg, transparent, rgba(255, 246, 232, 0.42));
+}
+
+.cloud {
+  position: absolute;
+  width: 16rem;
+  height: 3.3rem;
+  border-radius: 999px;
+  opacity: 0.42;
+  filter: blur(0.2px);
+  background:
+    radial-gradient(circle at 24% 45%, rgba(255, 255, 255, 0.84) 0 2.8rem, transparent 2.9rem),
+    radial-gradient(circle at 52% 36%, rgba(255, 255, 255, 0.9) 0 3.8rem, transparent 3.9rem),
+    radial-gradient(circle at 75% 48%, rgba(255, 255, 255, 0.78) 0 2.6rem, transparent 2.7rem),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.76));
+  animation: cloudDrift linear infinite;
+}
+
+.cloud-one {
+  top: 12%;
+  left: -19rem;
+  animation-duration: 86s;
+}
+
+.cloud-two {
+  top: 24%;
+  left: -24rem;
+  width: 22rem;
+  --cloud-scale: 0.76;
+  animation-delay: -31s;
+  animation-duration: 112s;
+}
+
+.cloud-three {
+  top: 7%;
+  left: -18rem;
+  --cloud-scale: 0.56;
+  animation-delay: -68s;
+  animation-duration: 128s;
+}
+
+.garden {
+  position: absolute;
+  inset: 31% 0 0;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 42% 101%, rgba(54, 91, 60, 0.22), transparent 34%),
+    radial-gradient(ellipse at 70% 105%, rgba(255, 238, 196, 0.18), transparent 30%),
+    linear-gradient(180deg, rgba(186, 202, 150, 0.15) 0%, rgba(126, 155, 114, 0.94) 56%, rgba(72, 111, 83, 0.98) 100%);
+}
+
+.garden::before,
+.garden::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.garden::before {
+  opacity: 0.32;
+  background:
+    repeating-linear-gradient(98deg, transparent 0 22px, rgba(255, 255, 255, 0.08) 23px 25px, transparent 27px 48px),
+    repeating-linear-gradient(84deg, transparent 0 35px, rgba(56, 90, 60, 0.18) 36px 38px, transparent 40px 70px);
+  mask-image: linear-gradient(180deg, transparent, black 16%);
+}
+
+.garden::after {
+  bottom: -1rem;
+  height: 11rem;
+  top: auto;
+  opacity: 0.38;
+  background:
+    radial-gradient(ellipse at 18% 100%, rgba(34, 70, 48, 0.5), transparent 34%),
+    radial-gradient(ellipse at 86% 100%, rgba(40, 79, 52, 0.42), transparent 32%),
+    linear-gradient(180deg, transparent, rgba(44, 79, 52, 0.7));
+}
+
+.progress-panel {
+  position: fixed;
+  top: clamp(1rem, 2vw, 1.5rem);
+  right: clamp(1rem, 2vw, 1.5rem);
+  z-index: 8;
+  display: grid;
+  gap: 0.18rem;
+  min-width: 10.5rem;
+  padding: 0.75rem 0.92rem;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 0.72rem;
+  color: rgba(52, 54, 59, 0.78);
+  background: rgba(255, 253, 248, 0.52);
+  box-shadow: 0 16px 38px rgba(86, 77, 64, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.progress-panel span {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.progress-panel strong {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.flower {
+  --flower-size: 1;
+  --stem-height: 86px;
+  --flower-color: #d9869a;
+  --flower-color-soft: #f0b3bf;
+  --center-color: #d8a85f;
+  --tilt: 0deg;
+  --wind-duration: 7s;
+  --wind-delay: 0s;
+  --petal-count: 8;
+  position: absolute;
+  left: var(--x);
+  bottom: var(--y);
+  z-index: var(--z);
+  width: calc(46px * var(--flower-size));
+  height: calc((var(--stem-height) + 52px) * var(--flower-size));
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: flowerWind var(--wind-duration) ease-in-out infinite;
+  animation-delay: var(--wind-delay);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flower-inner {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 100%;
+  transition: transform 450ms ease, filter 450ms ease;
+}
+
+.stem {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(3px * var(--flower-size));
+  height: calc(var(--stem-height) * var(--flower-size));
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7ba46d, #426d50);
+  transform: translateX(-50%);
+}
+
+.stem::before,
+.stem::after {
+  position: absolute;
+  width: calc(17px * var(--flower-size));
+  height: calc(8px * var(--flower-size));
+  border-radius: 100% 0 100% 0;
+  content: "";
+  background: rgba(94, 132, 86, 0.72);
+}
+
+.stem::before {
+  top: 42%;
+  left: calc(-15px * var(--flower-size));
+  transform: rotate(-24deg);
+}
+
+.stem::after {
+  top: 58%;
+  right: calc(-15px * var(--flower-size));
+  transform: rotate(205deg);
+}
+
+.blossom {
+  position: absolute;
+  left: 50%;
+  bottom: calc((var(--stem-height) - 2px) * var(--flower-size));
+  width: calc(44px * var(--flower-size));
+  height: calc(44px * var(--flower-size));
+  filter: drop-shadow(0 5px 12px rgba(89, 59, 67, 0.12));
+  transform: translateX(-50%);
+  transform-origin: 50% 70%;
+}
+
+.petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(15px * var(--flower-size));
+  height: calc(24px * var(--flower-size));
+  border-radius: 999px 999px 70% 70%;
+  background:
+    radial-gradient(circle at 44% 28%, rgba(255, 255, 255, 0.48), transparent 30%),
+    linear-gradient(180deg, var(--flower-color-soft), var(--flower-color));
+  opacity: 0.92;
+  transform:
+    translate(-50%, -86%)
+    rotate(calc((360deg / var(--petal-count)) * var(--i)))
+    translateY(calc(-7px * var(--flower-size)));
+  transform-origin: 50% 105%;
+}
+
+.heart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(14px * var(--flower-size));
+  height: calc(14px * var(--flower-size));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 35%, rgba(255, 255, 255, 0.58), transparent 26%),
+    var(--center-color);
+  box-shadow: inset 0 -2px 4px rgba(103, 72, 36, 0.16);
+  transform: translate(-50%, -50%);
+}
+
+.flower:hover .flower-inner,
+.flower:focus-visible .flower-inner {
+  filter: brightness(1.13) saturate(1.1) drop-shadow(0 0 14px rgba(255, 244, 220, 0.62));
+  transform: rotate(var(--tilt)) scale(1.08);
+}
+
+.flower:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.84);
+  outline-offset: 8px;
+  border-radius: 999px;
+}
+
+.flower.is-blooming .blossom {
+  animation: bloom 620ms cubic-bezier(0.2, 0.75, 0.18, 1.25);
+}
+
+.flower.is-discovered .heart {
+  box-shadow:
+    inset 0 -2px 4px rgba(103, 72, 36, 0.16),
+    0 0 0 4px rgba(255, 250, 232, 0.14),
+    0 0 18px rgba(255, 246, 213, 0.56);
+}
+
+.garden.all-discovered .flower-inner {
+  animation: discoveredGlow 3.8s ease-in-out infinite;
+  animation-delay: var(--wind-delay);
+}
+
+.reason-card {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 12;
+  width: min(20rem, calc(100vw - 2rem));
+  padding: 1.15rem 1.25rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 0.85rem;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 22px 60px rgba(74, 61, 49, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateY(0.9rem) scale(0.96);
+  transition: opacity 260ms ease, transform 360ms cubic-bezier(0.2, 0.75, 0.18, 1);
+  backdrop-filter: blur(22px);
+}
+
+.reason-card.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) translateY(0) scale(1);
+}
+
+.close-card {
+  position: absolute;
+  top: 0.54rem;
+  right: 0.62rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: rgba(57, 56, 58, 0.62);
+  background: transparent;
+  cursor: pointer;
+  transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.close-card:hover,
+.close-card:focus-visible {
+  border-color: var(--line);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.reason-kicker {
+  margin: 0 2.2rem 0.5rem 0;
+  color: #9f6f83;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reason-text {
+  margin: 0;
+  color: #3f3e43;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.32rem, 1.1rem + 0.9vw, 1.86rem);
+  font-weight: 500;
+  line-height: 1.14;
+}
+
+.butterflies {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.butterfly {
+  position: absolute;
+  left: -4rem;
+  width: 1.35rem;
+  height: 1rem;
+  opacity: 0.44;
+  animation: butterflyPath linear infinite;
+}
+
+.butterfly::before,
+.butterfly::after {
+  position: absolute;
+  top: 50%;
+  width: 0.72rem;
+  height: 0.92rem;
+  border-radius: 70% 70% 45% 45%;
+  content: "";
+  background: rgba(255, 244, 226, 0.88);
+  box-shadow: inset 0 -0.18rem 0.35rem rgba(202, 140, 126, 0.24);
+  animation: wing 460ms ease-in-out infinite alternate;
+}
+
+.butterfly::before {
+  right: 50%;
+  transform-origin: 100% 50%;
+}
+
+.butterfly::after {
+  left: 50%;
+  transform-origin: 0 50%;
+}
+
+.butterfly-one {
+  top: 33%;
+  animation-duration: 24s;
+  animation-delay: -7s;
+}
+
+.butterfly-two {
+  top: 48%;
+  transform: scale(0.76);
+  animation-duration: 31s;
+  animation-delay: -19s;
+}
+
+.butterfly-three {
+  top: 24%;
+  transform: scale(0.62);
+  animation-duration: 36s;
+  animation-delay: -27s;
+}
+
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -8vh;
+  left: var(--fall-x);
+  width: var(--fall-size);
+  height: calc(var(--fall-size) * 1.55);
+  border-radius: 100% 0 100% 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 42% 30%, rgba(255, 255, 255, 0.58), transparent 28%),
+    linear-gradient(150deg, rgba(255, 227, 230, 0.9), rgba(210, 125, 148, 0.8));
+  animation: petalFall var(--fall-duration) linear infinite;
+  animation-delay: var(--fall-delay);
+}
+
+.final-message {
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  z-index: 11;
+  width: min(38rem, calc(100vw - 2rem));
+  padding: 0 1rem;
+  color: rgba(47, 45, 49, 0.88);
+  text-align: center;
+  text-shadow: 0 1px 24px rgba(255, 250, 241, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -42%) scale(0.97);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.final-message.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.final-message p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 1.25rem + 3.2vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.final-message p + p {
+  margin-top: 0.3rem;
+  font-size: clamp(1.55rem, 1.1rem + 2.2vw, 3.2rem);
+}
+
+@keyframes cloudDrift {
+  from {
+    transform: translateX(0) scale(var(--cloud-scale, 1));
+  }
+
+  to {
+    transform: translateX(calc(100vw + 30rem)) scale(var(--cloud-scale, 1));
+  }
+}
+
+@keyframes flowerWind {
+  0%,
+  100% {
+    rotate: -0.8deg;
+  }
+
+  50% {
+    rotate: 1.1deg;
+  }
+}
+
+@keyframes bloom {
+  0% {
+    transform: translateX(-50%) scale(0.72) rotate(-5deg);
+  }
+
+  58% {
+    transform: translateX(-50%) scale(1.22) rotate(3deg);
+  }
+
+  100% {
+    transform: translateX(-50%) scale(1) rotate(0);
+  }
+}
+
+@keyframes discoveredGlow {
+  0%,
+  100% {
+    filter: brightness(1) drop-shadow(0 0 0 rgba(255, 246, 213, 0));
+  }
+
+  50% {
+    filter: brightness(1.08) drop-shadow(0 0 15px rgba(255, 246, 213, 0.42));
+  }
+}
+
+@keyframes butterflyPath {
+  0% {
+    translate: -6rem 0;
+  }
+
+  35% {
+    translate: 38vw -3rem;
+  }
+
+  70% {
+    translate: 78vw 2.2rem;
+  }
+
+  100% {
+    translate: calc(100vw + 6rem) -1.4rem;
+  }
+}
+
+@keyframes wing {
+  from {
+    rotate: -18deg;
+  }
+
+  to {
+    rotate: 22deg;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  10%,
+  82% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fall-drift), 112vh, 0) rotate(var(--fall-rotate));
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    overflow: hidden;
+  }
+
+  .garden {
+    inset: 29% 0 0;
+  }
+
+  .progress-panel {
+    left: 1rem;
+    right: auto;
+    min-width: 9.4rem;
+    padding: 0.68rem 0.78rem;
+  }
+
+  .progress-panel strong {
+    font-size: 1.45rem;
+  }
+
+  .flower {
+    width: calc(42px * var(--flower-size));
+  }
+
+  .reason-card {
+    width: min(18.5rem, calc(100vw - 1.25rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

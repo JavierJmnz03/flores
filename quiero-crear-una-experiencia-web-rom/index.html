@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jardín de razones</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="garden-scene" aria-label="Jardín interactivo de razones de amor">
+    <div class="sky" aria-hidden="true">
+      <span class="cloud cloud-one"></span>
+      <span class="cloud cloud-two"></span>
+      <span class="cloud cloud-three"></span>
+    </div>
+
+    <div class="progress-panel" aria-live="polite">
+      <span>Flores descubiertas</span>
+      <strong><span id="discoveredCount">0</span> / <span id="totalCount">30</span></strong>
+    </div>
+
+    <section class="garden" id="garden" aria-label="Flores del jardín"></section>
+
+    <div class="butterflies" aria-hidden="true">
+      <span class="butterfly butterfly-one"></span>
+      <span class="butterfly butterfly-two"></span>
+      <span class="butterfly butterfly-three"></span>
+    </div>
+
+    <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+
+    <aside class="reason-card" id="reasonCard" aria-live="polite" aria-hidden="true">
+      <button class="close-card" id="closeCard" type="button" aria-label="Cerrar tarjeta">×</button>
+      <p class="reason-kicker" id="reasonNumber"></p>
+      <p class="reason-text" id="reasonText"></p>
+    </aside>
+
+    <section class="final-message" id="finalMessage" aria-hidden="true">
+      <p>No son todas las razones por las que te amo...</p>
+      <p>solo son las que alcancé a escribir hoy. <span aria-label="corazón">❤️</span></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
